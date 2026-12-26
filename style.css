@@ -572,9 +572,9 @@ margin:0;
 padding:110px 0;
 text-align:center;
 background:
-linear-gradient(rgba(4,12,22,.70),
-rgba(4,12,22,.70)),
-url("world-map.jpg") center/cover;
+linear-gradient(135deg, rgba(4,12,22,.88), rgba(4,12,22,.78)),
+radial-gradient(circle at 80% 20%, rgba(255,180,0,.14), transparent 38%),
+linear-gradient(135deg, #07111f, #10243d, #173b63);
 }
 
 .export-cta h2{
