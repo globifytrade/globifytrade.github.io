@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thank You | GlobifyTrade International</title>
+  <link rel="stylesheet" href="assets/dpdp-consent.css">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px;
+      display: grid; place-items: center;
+      font-family: Arial, sans-serif; color: #f8fafc;
+      background: radial-gradient(circle at 20% 20%, rgba(255,180,0,.13), transparent 32%),
+                  linear-gradient(135deg, #07111f, #102b45 58%, #07111f);
+    }
+    .card {
+      width: min(100%, 720px); padding: clamp(24px, 5vw, 48px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 24px;
+      background: rgba(255,255,255,.08); box-shadow: 0 24px 70px rgba(0,0,0,.35);
+      text-align: center; backdrop-filter: blur(14px);
+    }
+    .mark { font-size: 42px; margin-bottom: 12px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 42px); }
+    .intro { color: #d7e1ec; line-height: 1.7; }
+    .notice { margin: 24px 0; padding: 16px; border-radius: 14px; text-align: left;
+      background: rgba(5,13,24,.48); border: 1px solid rgba(255,255,255,.12); }
+    .notice p { margin: 0 0 10px; line-height: 1.6; color: #dce6f0; }
+    .notice p:last-child { margin-bottom: 0; }
+    .preview { margin-top: 14px; white-space: pre-wrap; overflow-wrap: anywhere;
+      font: 14px/1.6 Arial,sans-serif; color: #f8fafc; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; }
+    .btn-wa { background: #ffb400; color: #101820; }
+    .btn-back { border: 1px solid rgba(255,255,255,.45); color: #fff; background: transparent; }
+    .small { font-size: 12px; color: #b8c6d5; line-height: 1.6; margin-top: 18px; }
+    .hidden { display: none !important; }
+    .footer-links { margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: 13px; }
+    .footer-links a, .footer-links button { color: #d9e8f7; text-decoration: underline; background: none; border: 0; cursor: pointer; font: inherit; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">🌍</div>
+    <h1>Thank you for contacting GlobifyTrade!</h1>
+    <p class="intro">Your contact form has been submitted to our form-delivery provider for processing. Our team will respond using the contact details you provided.</p>
+
+    <section class="notice" aria-live="polite">
+      <strong>Optional WhatsApp follow-up</strong>
+      <p id="waHelp">You can optionally open WhatsApp with a copy of your enquiry. The message is not sent automatically; review it and press Send in WhatsApp only if you choose.</p>
+      <pre class="preview hidden" id="messagePreview"></pre>
+      <p class="small">Do not send passwords, bank credentials, identity documents or other sensitive information through WhatsApp or email.</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-wa" id="whatsappButton" href="https://wa.me/918668652404?text=Hello%20GlobifyTrade" target="_blank" rel="noopener noreferrer">Continue to WhatsApp (Optional)</a>
+      <a class="btn btn-back" href="/">Back to Website</a>
+    </div>
+
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="dpdp-notice.html">Privacy Notice</a>
+      <a href="data-rights.html">Data &amp; Privacy Requests</a>
+      <button type="button" id="privacyPreferences">Privacy preferences</button>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    const key = "gt_contact_enquiry_v1";
+    const button = document.getElementById("whatsappButton");
+    const preview = document.getElementById("messagePreview");
+    const help = document.getElementById("waHelp");
+    let payload = null;
+
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (raw) payload = JSON.parse(raw);
+    } catch (error) {
+      payload = null;
+    }
+
+    const isRecent = payload && payload.version === 1 &&
+      payload.createdAt && (Date.now() - payload.createdAt) < 60 * 60 * 1000 &&
+      payload.fields && typeof payload.fields === "object";
+
+    if (isRecent) {
+      const f = payload.fields;
+      const lines = [
+        "New Contact Enquiry – GlobifyTrade International",
+        "Name: " + (f.name || ""),
+        "Email: " + (f.email || ""),
+        "Phone: " + (f.phone || "Not provided"),
+        "Message: " + (f.message || "")
+      ];
+      const message = lines.join("\n");
+      button.href = "https://wa.me/918668652404?text=" + encodeURIComponent(message);
+      preview.textContent = message;
+      preview.classList.remove("hidden");
+      help.textContent = "Your enquiry details are ready below. If you want to share them with GlobifyTrade on WhatsApp, open WhatsApp and press Send yourself.";
+      // Clear the session copy after building the optional share link.
+      try { sessionStorage.removeItem(key); } catch (error) {}
+    } else {
+      help.textContent = "The form confirmation page is open, but the enquiry details are not available in this browser tab. You can still contact us on WhatsApp using the button, or email info@globifytrade.com.";
+    }
+
+    const prefs = document.getElementById("privacyPreferences");
+    if (prefs) prefs.addEventListener("click", function () {
+      if (window.GTPrivacy && typeof window.GTPrivacy.openPreferences === "function") {
+        window.GTPrivacy.openPreferences();
+      } else {
+        window.location.href = "/#privacy-preferences";
+      }
+    });
+  })();
+  </script>
+  <script src="assets/dpdp-consent.js" defer></script>
+</body>
+</html>
