@@ -457,8 +457,16 @@ circle.remove();
    Auto Hero Slider
 =========================================================== */
 
-if (heroCarousel && typeof bootstrap !== "undefined") {
-    new bootstrap.Carousel(heroCarousel, {
+// Find the carousel only when this page contains it. This avoids a
+// ReferenceError on pages where the hero carousel is not present.
+const heroCarousel = document.getElementById("heroCarousel");
+
+if (
+    heroCarousel &&
+    typeof bootstrap !== "undefined" &&
+    bootstrap.Carousel
+) {
+    bootstrap.Carousel.getOrCreateInstance(heroCarousel, {
         interval: 4000
     });
 }
