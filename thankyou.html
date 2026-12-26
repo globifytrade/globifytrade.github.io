@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thank You | GlobifyTrade International</title>
+  <link rel="stylesheet" href="assets/dpdp-consent.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #07111f;
+      --navy2: #10243d;
+      --gold: #ffb400;
+      --text: #e8edf5;
+      --muted: #c6d0dd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: grid; place-items: center;
+      font-family: Arial, sans-serif; color: var(--text);
+      background: linear-gradient(135deg, var(--navy), var(--navy2), #173b63);
+    }
+    .card {
+      width: min(720px, 100%); padding: clamp(26px, 5vw, 48px);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 24px; background: rgba(255,255,255,.09);
+      box-shadow: 0 24px 60px rgba(0,0,0,.34); text-align: center;
+    }
+    .mark { font-size: 42px; margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; color: #fff; font-size: clamp(28px, 5vw, 40px); }
+    p { color: var(--muted); line-height: 1.7; }
+    .status {
+      margin: 22px 0; padding: 14px 16px; border-radius: 14px;
+      background: rgba(0,0,0,.20); border: 1px solid rgba(255,255,255,.13);
+      text-align: left;
+    }
+    .message-preview {
+      max-height: 230px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+      padding: 14px; border-radius: 12px; color: #e8edf5;
+      background: rgba(0,0,0,.25); text-align: left; font-size: 14px;
+    }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid transparent; text-decoration: none; font-weight: 700;
+      cursor: pointer; font-size: 15px;
+    }
+    .btn-primary { background: var(--gold); color: #111827; }
+    .btn-secondary { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
+    .small { font-size: 13px; color: #b9c5d4; }
+    a.inline { color: #9deaff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">🌍</div>
+    <h1>Thank you for your enquiry!</h1>
+    <p>Your enquiry has been submitted to FormSubmit for email processing by GlobifyTrade International. Email delivery is subject to the recipient configuration and provider processing.</p>
+
+    <section class="status" aria-live="polite">
+      <strong id="whatsapp-heading">Optional WhatsApp follow-up</strong>
+      <p id="whatsapp-help">You can review a pre-filled copy of your enquiry and choose whether to send it to our team on WhatsApp. This step is optional; WhatsApp will not send anything until you press Send.</p>
+      <pre class="message-preview" id="messagePreview" hidden></pre>
+      <p id="message-ready" hidden class="small">Your enquiry details are ready for an optional WhatsApp follow-up. Review the message before sending.</p>
+      <p id="fallback-message" hidden class="small">
+        The enquiry details are not available in this browser tab. You can still contact us using
+        <a class="inline" href="https://wa.me/918668652404">WhatsApp</a> or
+        <a class="inline" href="mailto:info@globifytrade.com">info@globifytrade.com</a>.
+      </p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="whatsappButton" hidden>Continue to WhatsApp</button>
+      <a class="btn btn-secondary" href="https://globifytrade.com/">Back to Website</a>
+    </div>
+    <p class="small">Do not send passwords, bank credentials or identity documents through WhatsApp or email.</p>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+    const WHATSAPP_NUMBER = "919270840556"; // Existing number from the previous live WhatsApp flow. Verify before publishing.
+    const STORAGE_KEY = "gt_buyer_enquiry_v1";
+    const button = document.getElementById("whatsappButton");
+    const preview = document.getElementById("messagePreview");
+    const fallback = document.getElementById("fallback-message");
+    const ready = document.getElementById("message-ready");
+    const help = document.getElementById("whatsapp-help");
+
+    const LABELS = {
+      name: "Buyer Name",
+      company: "Company",
+      email: "Email",
+      phone: "Phone / WhatsApp",
+      container_type: "Container Type",
+      destination_port: "Destination Port",
+      product_category: "Product Category",
+      product: "Product",
+      order_type: "Order Type",
+      incoterms: "Incoterms",
+      target_price: "Target Price",
+      packaging_type: "Packaging",
+      labeling: "Labeling",
+      payment_terms: "Payment Terms",
+      certification: "Certification",
+      delivery_timeline: "Delivery Timeline",
+      buyer_type: "Buyer Type",
+      message: "Special Requirements"
+    };
+
+    function buildMessage(fields) {
+      const lines = [
+        "New Buyer Product Enquiry - GlobifyTrade International",
+        ""
+      ];
+      Object.keys(LABELS).forEach(function (key) {
+        const value = fields[key];
+        if (value) lines.push(LABELS[key] + ": " + value);
+      });
+      lines.push("", "This enquiry was also submitted through the website form.");
+      return lines.join("\n");
+    }
+
+    let stored = null;
+    try {
+      stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    } catch (error) {
+      stored = null;
+    }
+
+    if (stored && stored.fields && typeof stored.fields === "object") {
+      const message = buildMessage(stored.fields);
+      preview.textContent = message;
+      preview.hidden = false;
+      if (ready) ready.hidden = false;
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+        window.location.assign(url);
+      });
+    } else {
+      help.textContent = "Your form submission confirmation page is open. The form details are not available for the optional WhatsApp step in this tab.";
+      fallback.hidden = false;
+    }
+  })();
+  </script>
+  <script src="assets/dpdp-consent.js" defer></script>
+</body>
+</html>
