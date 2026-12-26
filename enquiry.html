@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<!-- GA4 is loaded by assets/dpdp-consent.js only after analytics is accepted. -->
+
+<meta charset="UTF-8">
+<title>Product Enquiry | GlobifyTrade International</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/dpdp-consent.css">
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body{
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:#fff;
+font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== AFFILIATE COLUMNS ===== */
+.affiliate-box{
+background: linear-gradient(135deg,#ff512f,#dd2476);
+border-radius:20px;
+padding:40px 20px;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+cursor:pointer;
+transition: all 0.4s ease;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.affiliate-box:hover{
+transform: translateY(-10px) scale(1.05);
+background: linear-gradient(135deg,#24c6dc,#514a9d);
+}
+
+.affiliate-box h4{
+font-weight:700;
+}
+@media (min-width: 768px){
+  .col-md-3.d-flex {
+    min-height: 100%;
+  }
+}
+
+
+/* ===== FORM CARD ===== */
+.enquiry-card{
+background: rgba(255,255,255,0.12);
+backdrop-filter: blur(12px);
+border-radius:25px;
+padding:40px;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.enquiry-card:hover{
+transform: translateY(-8px);
+}
+
+/* ===== FORM INPUTS ===== */
+.form-control, select{
+border-radius:30px;
+padding:12px 18px;
+border:none;
+transition:0.3s;
+}
+
+.form-control:focus, select:focus{
+box-shadow:0 0 15px #00ffd5;
+transform: scale(1.02);
+}
+
+/* ===== BUTTON ===== */
+.btn-submit{
+background: linear-gradient(135deg,#00c6ff,#0072ff);
+border:none;
+border-radius:30px;
+padding:14px;
+font-size:18px;
+font-weight:600;
+transition:0.4s;
+}
+
+.btn-submit:hover{
+background: linear-gradient(135deg,#f7971e,#ffd200);
+transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer{
+background:#000;
+color:#aaa;
+padding:25px 0;
+margin-top:80px;
+}
+
+footer a{
+color:#00c6ff;
+text-decoration:none;
+}
+
+/* DPDP privacy notice and footer controls */
+.form-privacy-consent {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.55;
+  background: rgba(0, 0, 0, .18);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.form-privacy-consent a {
+  color: #9deaff;
+  text-decoration: underline;
+}
+.form-privacy-consent .form-check-input { margin-top: .25em; }
+.privacy-footer-links {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 12px; margin-top: 16px;
+}
+.privacy-footer-links a,
+.privacy-footer-links button {
+  color: #00c6ff; font: inherit; font-size: 14px; text-decoration: underline;
+}
+.privacy-footer-links button {
+  border: 0; padding: 0; background: transparent; cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">GlobifyTrade International</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+<li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+<li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+<li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-5 pt-5">
+<h2 class="text-center fw-bold mb-5">Product Enquiry</h2>
+
+<div class="row g-4 align-items-stretch">
+
+<div class="col-md-3 d-flex flex-column gap-3">
+  <a href="https://example.com/packaging" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>📦 Packaging Supplier</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/labeling" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>🏷️ Label Printing</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/certification" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>📜 Export Certification</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/payment" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>💳 International Payments</h4>
+    </div>
+  </a>
+</div>
+
+
+<!-- CENTER FORM -->
+<div class="col-md-6">
+<div class="enquiry-card">
+<form class="row g-3" id="buyerEnquiryForm" action="https://formsubmit.co/info@globifytrade.com" method="POST" accept-charset="UTF-8">
+
+<input type="hidden" name="_subject" value="New Buyer Product Enquiry - GlobifyTrade International">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://www.globifytrade.com/thankyou.html">
+<input type="hidden" name="_url" value="https://www.globifytrade.com/enquiry.html">
+<input type="hidden" name="form_type" value="buyer_enquiry">
+<input class="form-control" type="text" name="name" placeholder="Your Name" autocomplete="name" required>
+<input class="form-control" type="email" name="email" placeholder="Email ID" autocomplete="email" required>
+<input class="form-control" type="text" name="company" placeholder="Company Name" autocomplete="organization" required>
+<input class="form-control" type="tel" name="phone" placeholder="Mobile No / WhatsApp" autocomplete="tel" required>
+
+<select class="form-control" name="container_type" required>
+<option value="" disabled selected>Select Container Type</option>
+<option>20 Feet</option>
+<option>40 Feet</option>
+</select>
+
+<input class="form-control" name="destination_port" placeholder="Destination Port" required>
+<!-- PRODUCT DETAILS -->
+<select class="form-control" name="product_category" required>
+<option value="" disabled selected>Select Product Category</option>
+<option>Food & Agro</option>
+<option>Beverages</option>
+<option>Spices</option>
+<option>Textiles</option>
+<option>Others</option>
+</select>
+
+<input class="form-control" name="product" placeholder="Product Name (e.g. Basmati Rice)" required>
+
+<select class="form-control" name="order_type" required>
+<option value="" disabled selected>Select Order Type</option>
+<option>Sample Order</option>
+<option>Trial Order</option>
+<option>Bulk Order</option>
+</select>
+
+<!-- TRADE TERMS -->
+<select class="form-control" name="incoterms" required>
+<option value="" disabled selected>Select Incoterms</option>
+<option>EXW</option>
+<option>FOB</option>
+<option>CIF</option>
+<option>CFR</option>
+</select>
+
+<!-- PRICE -->
+<input class="form-control" name="target_price" placeholder="Target Price per Unit (USD / INR)">
+
+<!-- PACKAGING -->
+<select class="form-control" name="packaging_type" required>
+<option value="" disabled selected>Select Packaging Type</option>
+<option>Box Packing</option>
+<option>Bag Packing</option>
+<option>Drum Packing</option>
+<option>Palletized</option>
+</select>
+
+<select class="form-control" name="labeling">
+<option value="">Labeling</option>
+<option>Private Label Required</option>
+<option>Neutral Packing</option>
+</select>
+
+<!-- PAYMENT -->
+<select class="form-control" name="payment_terms" required>
+<option value="" disabled selected>Select Payment Terms</option>
+<option>100% Advance</option>
+<option>70% Advance 30% LC</option>
+<option>70% Advance 30% Before BL</option>
+<option>DP / DA</option>
+</select>
+
+<!-- CERTIFICATION -->
+<select class="form-control" name="certification">
+<option value="">Certification Required</option>
+<option>FSSAI</option>
+<option>APEDA</option>
+<option>ISO</option>
+<option>HALAL</option>
+<option>None</option>
+</select>
+
+<!-- DELIVERY -->
+<select class="form-control" name="delivery_timeline">
+<option value="">Delivery Timeline</option>
+<option>Immediate</option>
+<option>Within 15 Days</option>
+<option>Within 30 Days</option>
+<option>Flexible</option>
+</select>
+
+<!-- BUYER TYPE -->
+<select class="form-control" name="buyer_type">
+<option value="">Buyer Type</option>
+<option>Importer</option>
+<option>Distributor</option>
+<option>Wholesaler</option>
+<option>Retail Chain</option>
+</select>
+
+<!-- MESSAGE -->
+<textarea class="form-control" name="message" rows="3" placeholder="Special Requirements / Message"></textarea>
+<div class="form-privacy-consent mt-2" id="buyer-enquiry-privacy-note">
+  <p class="mb-2">
+    <strong>How we use your information:</strong>
+    GlobifyTrade International uses the details in this form to assess and respond to your product,
+    sourcing and export enquiry and related business communication. Your submission is sent to
+    <strong>FormSubmit</strong>, an external form-delivery provider, and forwarded to
+    <strong>info@globifytrade.com</strong>. FormSubmit states that it retains form submissions for
+    30 days in its submission archive. Our business email records may be retained separately where
+    needed for enquiry handling, business records or legal obligations.
+  </p>
+  <p class="mb-2">
+    Read our <a href="dpdp-notice.html" target="_blank" rel="noopener">Privacy Notice</a>,
+    <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and
+    <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit privacy terms</a>.
+    Do not submit passwords, bank credentials, identity documents or other sensitive information in this form.
+    After the form is submitted to FormSubmit for email processing, you may optionally open WhatsApp to review and send a pre-filled copy of the same enquiry. WhatsApp is not opened automatically; you must choose to send the message.
+  </p>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox"
+           id="buyerEnquiryPrivacyConsent"
+           name="privacy_notice_acknowledged"
+           value="yes"
+           required>
+    <label class="form-check-label" for="buyerEnquiryPrivacyConsent">
+      I have read the Privacy Notice and agree that my details may be used to assess and respond to this enquiry.
+    </label>
+  </div>
+</div>
+
+<button type="submit" class="btn btn-submit w-100 mt-3">Submit Enquiry</button>
+
+</form>
+</div>
+</div>
+
+<div class="col-md-3 d-flex flex-column gap-3">
+  <a href="https://example.com/logistics" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>🌍 Logistics Partner</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/freight" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>🚢 Freight Forwarder</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/customs" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>🛃 Customs Clearance</h4>
+    </div>
+  </a>
+
+  <a href="https://example.com/insurance" target="_blank" class="text-decoration-none text-white flex-fill">
+    <div class="affiliate-box h-100">
+      <h4>🛡️ Cargo Insurance</h4>
+    </div>
+  </a>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="text-center">
+<div class="container">
+<p class="mb-1">© 2026 <strong>GlobifyTrade International</strong></p>
+<p class="mb-0">
+<a href="privacy-policy.html">Privacy Policy</a> |
+<a href="dpdp-notice.html">Privacy Notice</a> |
+<a href="data-rights.html">Data &amp; Privacy Requests</a> |
+<a href="#">Terms &amp; Conditions</a>
+</p>
+<div class="privacy-footer-links">
+  <button type="button" onclick="window.GTPrivacy && window.GTPrivacy.openPreferences()">
+    Privacy preferences
+  </button>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/dpdp-consent.js" defer></script>
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("buyerEnquiryForm");
+  if (!form) return;
+
+  const STORAGE_KEY = "gt_buyer_enquiry_v1";
+  const FIELD_NAMES = [
+    "name", "company", "email", "phone", "container_type",
+    "destination_port", "product_category", "product", "order_type",
+    "incoterms", "target_price", "packaging_type", "labeling",
+    "payment_terms", "certification", "delivery_timeline",
+    "buyer_type", "message"
+  ];
+
+  form.addEventListener("submit", function () {
+    try {
+      const formData = new FormData(form);
+      const fields = {};
+
+      FIELD_NAMES.forEach(function (key) {
+        const value = formData.get(key);
+        if (typeof value === "string" && value.trim() !== "") {
+          fields[key] = value.trim();
+        }
+      });
+
+      // Keep only the current enquiry in this tab; do not put personal details in the URL.
+      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1,
+        createdAt: new Date().toISOString(),
+        fields: fields
+      }));
+    } catch (error) {
+      // Do not block the native FormSubmit POST if browser storage is unavailable.
+      console.warn("Could not store enquiry details for optional WhatsApp follow-up.", error);
+    }
+  }, true);
+})();
+</script>
+
+
+</body>
+</html>
+
+
+
+
