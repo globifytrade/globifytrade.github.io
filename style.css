@@ -1066,3 +1066,33 @@ opacity:0;
 }
 
 }
+
+
+/* =====================================================
+   BACK TO TOP BUTTON ALIGNMENT FIX
+===================================================== */
+#topBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  line-height: 1;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#topBtn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  font-size: 1em;
+}
+
+#topBtn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
