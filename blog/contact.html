@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact GlobifyTrade International for export enquiries, product sourcing, logistics and international trade support from India.">
+  <meta name="theme-color" content="#102b4c">
+  <title>Contact Us | GlobifyTrade International</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/dpdp-consent.css">
+
+  <style>
+    :root {
+      --gt-navy: #102b4c;
+      --gt-blue: #173f6e;
+      --gt-gold: #f0ad4e;
+      --gt-ink: #233044;
+      --gt-muted: #667386;
+      --gt-page: #f4f7fb;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+    body {
+      margin: 0;
+      background: var(--gt-page);
+      color: var(--gt-ink);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(10, 31, 56, .96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(7, 22, 40, .16);
+    }
+    .navbar-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff !important; }
+    .navbar-brand img { width: 48px; height: 48px; object-fit: contain; }
+    .navbar-brand span { font-size: .98rem; font-weight: 700; }
+    .navbar-dark .navbar-nav .nav-link {
+      color: rgba(255,255,255,.82);
+      font-weight: 500;
+      padding: .7rem .85rem;
+    }
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link.active { color: var(--gt-gold); }
+    .navbar-toggler { border-color: rgba(255,255,255,.35); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(240,173,78,.22); }
+
+    .contact-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      padding: 145px 0 75px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(240,173,78,.22), transparent 28%),
+        radial-gradient(circle at 12% 95%, rgba(56,139,205,.25), transparent 32%),
+        linear-gradient(120deg, #0b2038 0%, #102b4c 48%, #173f6e 100%);
+    }
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      bottom: -230px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255,255,255,.025), 0 0 0 72px rgba(255,255,255,.02);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 13px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(240,173,78,.55);
+      border-radius: 30px;
+      color: #ffd28b;
+      background: rgba(240,173,78,.09);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .contact-hero h1 {
+      max-width: 780px;
+      margin: 0 0 15px;
+      font-size: clamp(2.2rem, 5vw, 3.65rem);
+      line-height: 1.14;
+      font-weight: 800;
+    }
+    .contact-hero p { max-width: 700px; color: rgba(255,255,255,.82); font-size: 1.03rem; line-height: 1.8; margin: 0; }
+
+    .section-wrap { padding: 70px 0 82px; }
+    .section-kicker {
+      color: #a56816;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .section-title { color: var(--gt-navy); font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 800; }
+    .section-lead { color: var(--gt-muted); line-height: 1.8; }
+    .surface-card {
+      height: 100%;
+      border: 1px solid rgba(16,43,76,.08);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 16px 44px rgba(19,43,71,.08);
+    }
+    .form-card { padding: clamp(22px, 3vw, 34px); }
+    .info-card { padding: 27px; }
+    .form-label { color: var(--gt-navy); font-size: .88rem; font-weight: 600; }
+    .form-control {
+      min-height: 48px;
+      border: 1px solid #dce4ee;
+      border-radius: 12px;
+      background: #fbfcfe;
+      color: var(--gt-ink);
+      padding: 12px 14px;
+    }
+    textarea.form-control { min-height: 135px; resize: vertical; }
+    .form-control:focus {
+      border-color: var(--gt-gold);
+      background: #fff;
+      box-shadow: 0 0 0 .22rem rgba(240,173,78,.16);
+    }
+    .btn-gold {
+      border: 0;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #f5c16e, #e5a13d);
+      color: #142b45;
+      font-weight: 700;
+      padding: 13px 25px;
+      box-shadow: 0 9px 22px rgba(210,145,45,.22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-gold:hover { color: #102b4c; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(210,145,45,.3); }
+    .privacy-ack {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid #e3e9f1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #526174;
+      font-size: .82rem;
+      line-height: 1.65;
+    }
+    .privacy-ack input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--gt-blue); flex: 0 0 auto; }
+    .privacy-ack a, .inline-link { color: #14558d; font-weight: 600; }
+    .form-note { color: var(--gt-muted); font-size: .78rem; line-height: 1.6; }
+    .contact-detail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+    .contact-detail:last-child { border-bottom: 0; padding-bottom: 0; }
+    .detail-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      flex: 0 0 auto;
+      color: var(--gt-navy);
+      background: #fff3df;
+      font-size: 1.15rem;
+    }
+    .contact-detail strong { display: block; color: var(--gt-navy); font-size: .91rem; margin-bottom: 3px; }
+    .contact-detail a, .contact-detail span { color: var(--gt-muted); text-decoration: none; font-size: .9rem; overflow-wrap: anywhere; }
+    .contact-detail a:hover { color: #a56816; }
+    .support-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .support-item {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 13px;
+      background: #f5f8fc;
+      color: var(--gt-navy);
+      font-size: .83rem;
+      font-weight: 600;
+    }
+    .support-item span { font-size: 1.2rem; }
+    .map-frame {
+      width: 100%;
+      min-height: 270px;
+      border: 0;
+      border-radius: 18px;
+      filter: saturate(.85);
+    }
+    .footer {
+      padding: 62px 0 25px;
+      color: rgba(255,255,255,.74);
+      background: #091c31;
+    }
+    .footer h4, .footer h5 { color: #fff; font-weight: 700; }
+    .footer h4 { font-size: 1.1rem; }
+    .footer p { font-size: .87rem; line-height: 1.8; }
+    .footer-links { list-style: none; margin: 0; padding: 0; }
+    .footer-links li { margin: 0 0 10px; }
+    .footer-links a, .footer a { color: rgba(255,255,255,.74); text-decoration: none; }
+    .footer-links a:hover, .footer a:hover { color: var(--gt-gold); }
+    .footer hr { border-color: rgba(255,255,255,.17); margin: 28px 0 20px; }
+    .privacy-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 18px;
+      margin-top: 12px;
+    }
+    .privacy-footer-links a, .privacy-footer-links button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: rgba(255,255,255,.78);
+      font: inherit;
+      font-size: .82rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .privacy-footer-links a:hover, .privacy-footer-links button:hover { color: var(--gt-gold); }
+    .copyright { color: rgba(255,255,255,.62); font-size: .82rem; }
+    @media (max-width: 767.98px) {
+      .contact-hero { min-height: 310px; padding: 125px 0 60px; }
+      .section-wrap { padding: 48px 0 58px; }
+      .support-list { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .navbar-brand span { font-size: .82rem; }
+      .navbar-brand img { width: 40px; height: 40px; }
+      .support-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">
+        <img src="../logo.png" alt="GlobifyTrade International logo">
+        <span>GlobifyTrade International</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gtNavbar" aria-controls="gtNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="gtNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="../products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#contact-form">Contact</a></li>
+        </ul>
+        <a href="../enquiry.html" class="btn btn-gold btn-sm ms-lg-3 mt-3 mt-lg-0">Get Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="contact-hero">
+    <div class="container hero-content">
+      <span class="eyebrow">GlobifyTrade International</span>
+      <h1>Let's Connect for Your Next Export Enquiry</h1>
+      <p>Contact our team for product sourcing, export documentation, packaging, logistics and international trade support from India.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-wrap" id="contact-form">
+      <div class="container">
+        <div class="row align-items-end gy-3 mb-4">
+          <div class="col-lg-8">
+            <div class="section-kicker mb-2">Contact our team</div>
+            <h2 class="section-title mb-2">Send Us a Message</h2>
+            <p class="section-lead mb-0">Share a few details about your requirement. We will use the information you submit to review and respond to your enquiry.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="inline-link" href="../enquiry.html">Looking for a product quotation? Submit a detailed buyer enquiry →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="surface-card form-card">
+              <h3 class="h5 fw-bold mb-1" style="color:var(--gt-navy)">Send Us a Message</h3>
+              <p class="form-note mb-4">Fields marked with * are required.</p>
+
+              <form action="https://formsubmit.co/info@globifytrade.com" method="POST">
+                <input type="hidden" name="_subject" value="New Contact Enquiry - GlobifyTrade International">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="form_type" value="Contact enquiry from Blog section">
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="contact-name">Your name *</label>
+                    <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Enter your name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="contact-email">Email address *</label>
+                    <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact-phone">Mobile / WhatsApp</label>
+                    <input class="form-control" id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Include country code">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact-message">Your message *</label>
+                    <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="5000" placeholder="Tell us how we can help with your export or sourcing requirement." required></textarea>
+                  </div>
+                  <div class="col-12">
+                    <label class="privacy-ack" for="privacy-acknowledgement">
+                      <input id="privacy-acknowledgement" name="privacy_acknowledgement" type="checkbox" value="I have read and understood the Privacy Notice." required>
+                      <span>I have read the <a href="../dpdp-notice.html" target="_blank" rel="noopener">Privacy Notice</a> and understand that the details I provide will be used to review and respond to this enquiry. This is not a marketing subscription.</span>
+                    </label>
+                  </div>
+                  <div class="col-12">
+                    <p class="form-note mb-3">This form is delivered to our business email through FormSubmit, an external form-delivery service. Please do not submit passwords, payment-card details or identity documents through this form. See our <a href="../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                    <button type="submit" class="btn btn-gold w-100">Send Message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="surface-card info-card mb-4">
+              <h3 class="h5 fw-bold mb-2" style="color:var(--gt-navy)">Contact Information</h3>
+              <p class="section-lead mb-2">Reach out to us for business communication and export support.</p>
+
+              <div class="contact-detail">
+                <div class="detail-icon" aria-hidden="true">✉️</div>
+                <div><strong>Email</strong><a href="mailto:info@globifytrade.com">info@globifytrade.com</a></div>
+              </div>
+              <div class="contact-detail">
+                <div class="detail-icon" aria-hidden="true">☎️</div>
+                <div><strong>Mobile / WhatsApp</strong><a href="https://wa.me/919270840556" target="_blank" rel="noopener noreferrer">+91 9270840556</a></div>
+              </div>
+              <div class="contact-detail">
+                <div class="detail-icon" aria-hidden="true">📍</div>
+                <div><strong>Location</strong><span>Pune, Maharashtra, India</span></div>
+              </div>
+            </div>
+
+            <div class="surface-card info-card mb-4">
+              <h3 class="h5 fw-bold mb-3" style="color:var(--gt-navy)">How We Can Help</h3>
+              <div class="support-list">
+                <div class="support-item"><span aria-hidden="true">🚢</span>Freight forwarding</div>
+                <div class="support-item"><span aria-hidden="true">🛡️</span>Cargo insurance</div>
+                <div class="support-item"><span aria-hidden="true">📦</span>Packaging support</div>
+                <div class="support-item"><span aria-hidden="true">📜</span>Export certification</div>
+              </div>
+            </div>
+
+            <div class="surface-card p-2">
+              <iframe class="map-frame" title="Map showing Pune, Maharashtra" src="https://www.google.com/maps?q=Pune%2C%20Maharashtra%2C%20India&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <h4>🌍 GlobifyTrade International</h4>
+          <p>Indian export sourcing and trade support for Fresh Fruits, Vegetables, Rice, Onion, Spices, Coconut, Maize, FMCG Products and customized export requirements.</p>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <h5 class="h6 mb-3">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../products.html">Products</a></li>
+            <li><a href="index.html">Blog</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h5 class="h6 mb-3">Export Support</h5>
+          <ul class="footer-links">
+            <li><a href="../enquiry.html">Request a Quote</a></li>
+            <li><a href="how-to-start-export-business-from-india.html">Export Business Guide</a></li>
+            <li><a href="onion-export.html">Dubai Onion Export Guide</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h5 class="h6 mb-3">Contact</h5>
+          <p class="mb-2">Pune, Maharashtra, India</p>
+          <p class="mb-2"><a href="tel:+919270840556">+91 9270840556</a></p>
+          <p class="mb-0"><a href="mailto:info@globifytrade.com">info@globifytrade.com</a></p>
+        </div>
+      </div>
+
+      <hr>
+      <div class="text-center">
+        <p class="copyright mb-1">© 2026 <strong>GlobifyTrade International</strong> | All Rights Reserved.</p>
+        <div class="privacy-footer-links" aria-label="Privacy links">
+          <a href="../privacy-policy.html">Privacy Policy</a>
+          <a href="../dpdp-notice.html">Privacy Notice</a>
+          <a href="../data-rights.html">Data &amp; Privacy Requests</a>
+          <button type="button" onclick="window.GTPrivacy && window.GTPrivacy.openPreferences()">Privacy Preferences</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/dpdp-consent.js" defer></script>
+</body>
+</html>
