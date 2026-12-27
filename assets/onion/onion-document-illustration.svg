@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative export document checklist</title>
+  <desc id="desc">A stack of clean document sheets with checklist lines and a folder, representing shipment paperwork review.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12334b"/><stop offset="1" stop-color="#0a1a2d"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fbff"/><stop offset="1" stop-color="#cbd9e6"/></linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5be0b2"/><stop offset="1" stop-color="#168d9d"/></linearGradient>
+  </defs>
+  <rect width="720" height="440" rx="28" fill="url(#bg)"/>
+  <circle cx="595" cy="82" r="100" fill="#2aaf9a" opacity=".13"/>
+  <circle cx="95" cy="380" r="105" fill="#3288ff" opacity=".1"/>
+  <path d="M86 185h235l30 33h278v146H86z" fill="url(#folder)" opacity=".92"/>
+  <g transform="translate(204 58) rotate(-5)">
+    <rect x="0" y="0" width="242" height="300" rx="17" fill="#091a2c" stroke="#89a9bf" stroke-width="3"/>
+    <rect x="13" y="13" width="216" height="274" rx="11" fill="url(#paper)"/>
+    <rect x="37" y="38" width="168" height="27" rx="6" fill="#183b58"/>
+    <path d="M43 94h153M43 122h153M43 150h116" stroke="#91a5b8" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#1ab987"><circle cx="49" cy="192" r="8"/><circle cx="49" cy="225" r="8"/><circle cx="49" cy="258" r="8"/></g>
+    <path d="M70 192h126M70 225h126M70 258h110" stroke="#7995aa" stroke-width="7" stroke-linecap="round"/>
+    <path d="M44 193l4 4 8-10M44 226l4 4 8-10M44 259l4 4 8-10" fill="none" stroke="#e9fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(488 75)">
+    <circle cx="64" cy="64" r="55" fill="#0c263d" stroke="#73e8c4" stroke-width="7"/>
+    <path d="M38 65l17 18 37-42" fill="none" stroke="#8af0cf" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="55" y="72" fill="#a8f2d8" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">SHIPMENT PAPERWORK</text>
+  <text x="55" y="109" fill="#f6f9ff" font-family="Arial, sans-serif" font-size="27" font-weight="700">Check what applies</text>
+  <text x="55" y="405" fill="#c2d4e4" font-family="Arial, sans-serif" font-size="16">Illustrative checklist · requirements vary by shipment</text>
+</svg>
