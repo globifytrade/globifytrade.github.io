@@ -1,0 +1,6 @@
+# GlobifyTrade International — robots.txt
+User-agent: *
+Allow: /
+
+# XML sitemap for search engine discovery
+Sitemap: https://www.globifytrade.com/sitemap.xml
