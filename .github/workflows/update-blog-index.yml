@@ -4,29 +4,39 @@ on:
   push:
     branches: [main]
     paths:
-      - "blog/*.html"
-      - "scripts/generate_blog_index.py"
-      - ".github/workflows/update-blog-index.yml"
+      - 'blog/*.html'
+      - 'scripts/generate_blog_index.py'
+      - '.github/workflows/update-blog-index.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: auto-update-blog-homepage
+  cancel-in-progress: false
+
 jobs:
   update-blog-index:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Generate blog cards and SEO schema
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate clean bilingual blog cards and SEO schema
         run: python3 scripts/generate_blog_index.py
-      - name: Commit updated blog index
+
+      - name: Validate generated changes
+        run: git diff --check
+
+      - name: Commit updated blog homepage
         run: |
           if git diff --quiet -- blog/index.html; then
-            echo "Blog index is already up to date."
+            echo "Blog homepage is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add blog/index.html
-          git commit -m "Automatically update blog homepage"
+          git commit -m "Automatically update bilingual blog homepage"
           git push
